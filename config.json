@@ -1,0 +1,23 @@
+{
+  "check_interval": 60,
+  "auto_switch": true,
+  "preferred_countries": [
+    "JP",
+    "SG",
+    "KR",
+    "US",
+    "GB",
+    "DE",
+    "FR"
+  ],
+  "openvpn_path": "openvpn",
+  "vpn_config_dir": "/home/misa/Documents/Projet/vpnRun/vpn_configs",
+  "opencode_log_dirs": [
+    "/home/misa/.local/share/opencode/logs",
+    "/home/misa/.opencode/logs",
+    "/home/misa/Library/Logs/OpenCode"
+  ],
+  "vpn_gate_cache_ttl": 300,
+  "server_cooldown": 120,
+  "require_tls": false
+}

@@ -1,0 +1,3 @@
+# Aucun package Python externe requis (bibliotheque standard uniquement)
+# openvpn doit etre installe separément pour changer realmente d'IP :
+#   sudo apt install openvpn
