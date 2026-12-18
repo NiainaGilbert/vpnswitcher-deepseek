@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vpnrun"
+version = "1.0.0"
+description = "Switcher VPN automatique pour les tokens DeepSeek gratuits d'OpenCode"
+requires-python = ">=3.10"
+readme = "README.md"
+keywords = ["vpn", "openvpn", "deepseek", "opencode", "vpngate"]
+
+[project.scripts]
+vpnrun = "main:main"
+
+[tool.setuptools]
+py-modules = ["main", "config", "vpngate", "openvpn_mgr", "deepseek_monitor", "tui"]

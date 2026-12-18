@@ -5,7 +5,13 @@ import os
 from dataclasses import dataclass, field
 from typing import List
 
-CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json")
+# Repertoires de l'application (convention XDG : ecriture possible sans droits root)
+_XDG_CONFIG = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
+_XDG_DATA = os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
+APP_NAME = "vpnrun"
+
+CONFIG_DIR = os.path.join(_XDG_CONFIG, APP_NAME)
+CONFIG_PATH = os.path.join(CONFIG_DIR, "config.json")
 
 # API
 VPNGATE_CSV_URL = "http://www.vpngate.net/api/iphone/"
@@ -19,9 +25,7 @@ DEFAULT_CHECK_INTERVAL = 60            # secondes entre deux verifications
 DEFAULT_AUTO_SWITCH = True
 DEFAULT_PREFERRED_COUNTRIES = ["JP", "SG", "KR", "US", "GB", "DE", "FR"]
 DEFAULT_OPENVPN_PATH = "openvpn"
-DEFAULT_VPN_CONFIG_DIR = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "vpn_configs"
-)
+DEFAULT_VPN_CONFIG_DIR = os.path.join(_XDG_DATA, APP_NAME, "vpn_configs")
 DEFAULT_OPENCODE_LOG_DIRS = [
     os.path.expanduser("~/.local/share/opencode/logs"),
     os.path.expanduser("~/.opencode/logs"),
@@ -59,6 +63,7 @@ class Config:
             "server_cooldown": self.server_cooldown,
             "require_tls": self.require_tls,
         }
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2, ensure_ascii=False)
 

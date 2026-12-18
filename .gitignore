@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+build/
+dist/
+.eggs/
+
+# Environnement virtuel
+.venv/
+venv/
+
+# Config / donnees utilisateur (generees a l execution)
+config.json
+vpn_configs/
+.vpnrun/
+
+# OS
+.DS_Store

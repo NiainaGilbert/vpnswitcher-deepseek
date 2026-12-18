@@ -35,13 +35,56 @@ Dès que l'épuisement est détecté :
 - Les logs d'OpenCode doivent être accessibles (par défaut :
   `~/.local/share/opencode/logs`, `~/.opencode/logs`)
 
+## Installation (commande `vpnrun` sur tout PC Linux)
+
+Deux methodes au choix.
+
+### Methode A : avec pip (recommande)
+
+Depuis le dossier du projet :
+
+```bash
+# Installation utilisateur (sans droits root, recommande)
+pip install --user .
+
+# Ou installation systeme (tous les utilisateurs)
+sudo pip install .
+```
+
+La commande `vpnrun` est alors disponible depuis n'importe quel terminal.
+
+### Methode B : sans pip (script d'installation)
+
+```bash
+# Installation systeme (tous les utilisateurs, necessite sudo)
+sudo ./install.sh
+
+# Ou installation uniquement pour l'utilisateur courant
+./install.sh --user
+```
+
+Le script copie l'application dans `/opt/vpnrun` (ou `~/.local/lib/vpnrun`)
+et crée la commande `vpnrun` dans `/usr/local/bin` (ou `~/.local/bin`).
+
+### Pre requis
+
+- Python 3.10+ (stdlib uniquement, aucun package externe)
+- `openvpn` installe pour changer vraiment d'IP :
+  ```bash
+  sudo apt install -y openvpn     # Debian/Ubuntu
+  sudo dnf install -y openvpn     # Fedora
+  sudo pacman -S openvpn          # Arch
+  ```
+- Accès réseau à `vpngate.net`
+
 ## Utilisation
+
+La commande `vpnrun` fonctionne depuis n'importe quel dossier.
 
 ### Avec interface ncurses (recommandé)
 
 ```bash
-cd /home/misa/Documents/Projet/vpnRun
-python3 main.py
+vpnrun
 ```
 
 Touches :
@@ -58,7 +101,15 @@ Touches :
 ### Sans interface (mode boucle, ex. cron/systemd)
 
 ```bash
-python3 main.py --cli
+vpnrun --cli
+```
+
+### Options
+
+```bash
+vpnrun --help
+vpnrun --config /chemin/vers/config.json
+vpnrun --cli
 ```
 
 ## Fichiers
